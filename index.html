@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ボトルジオラマ プロンプトメーカー</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#FAF6EF">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ボトルジオラマ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Maru+Gothic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAANoAA4AAAAABgQAAAMUAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0EQgKgyyCcgE2AiQDBgsGAAQgBYNKByAXJBgGG8sEUZQNRoviR0Lmpo9mCVpt50qIUrM4xLUWegsvyhe8xcP3a79z9y1ikv70HyqiTaUzJErAI16iTickqkaYDvXvxdx+bBlpJO4jppomilpMJrUzsC4f8EilOdlKxP1PjFCc//+30h5QAu34QSNNrP2esuhHYbisOgvYUKRhPjsNrWQD9IFpbLPBQVvBKqHkmiIie/a8QL0SI9X45Pwi9f7e4QE9CooC5A55eo1KVWQn2RCYU4sgtrnDSuRaUwuLa3OSl+XbF9KqOCI/CgQC4j07AUaRyIDSiRRWyiiQd4PLi6JozHiLAMSErQcZbI5qHGkvQB4ZixCQEGfCEaE8rmez1AC7qY2NLQFlYjCAuxcrxN17OXccpqqzllu6y6LNVmSZUg/DSl0mO1NmSKrESvTrkvA+fnfAA3BvlPQcZjZIePA8ue9SzssTuBqXY4rBvGvPZqmkXj4uV7TdiqfWItHHmrT3D+Ji/9/8ArpE/PlxTYCAf90VOIMsQ9kwVUjmdGvYCItOYw3AHSE2uQoDysqyd46bYipxmkhq17+wiUWIoiA4BuTOotFZoPmuTDUUpnYkjRZDKD/+TPLrIdk0OtvhLec3Z8FGgRFCC5Wz/4n6mChv3IVbavAZMz05biZCOXVxPXMgyjv6jC5B0GhsdCE2lfrn1Mk0k4uUhfrTWv/9hR215yap1OGecjdQdiT/IK6S8cOxDgcB4dYqAmORPNlZAiCQ+m6/OxftHU30v7Yh/QI+HgIV+OnXjkG02EjPpAOqZWctP6o8gmtBVDQ9BUHMpYnXlMyR6gMBx2qsI0VehzdAtNDoTcs0+9KSsr+WGwyDVqU/wqjG/V0ZSytnG2MyxQ5ycz446nISMfJiDsjeddS0sTQh4kN3SNnbUSxtbCFjGt9ZsfvCHBxkYzuKPY4dnynYYYu1s7V3xppacqgTLG9pYcfECrFmZnDdZMsgKhJxwFxg77xNBPZhYgV72Lk4OUV0dI1URITmbPqmww6TfjW2w101xQqyf25GEsfiXlk1WhF/Fdzx8/SLFkg/xM/Jx2gAAAA=) format('woff2');unicode-range:U+968E}
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAOAAA4AAAAABjAAAAMsAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0EQgKg1iDBgE2AiQDBgsGAAQgBYNKByAXJBgGG98ECI7CtrVzTAmTpAlIvvHw/X6sc//7iEmiaqg0ollViRa10rJ4ptpuW6bvkOx//Hu9n47wIhhnT9twqriJ/v+fyh8oQhMDGtKIxe75mPkSkTE1uwWMaEm3Td2gAYpx3arbqgklPYwiQnYS0vMeKlCqhyz0kLWjJ9BXwzKTgQ8Wfv8DAHm6i1YFZKeZL4DhsVnMg3oowhCKVY2M+jmA6X5WvQMm9X8t+XEgAALiJbtCNwwyBPWNB9RY3UCeDfb3/v+HpvwcAhDeOaUgAzkKcYFLCnNSYS83WYVOXujjmhRQJvv1Sk+j/K8tpwVX7ky88XUDMnc+A1JdfNeeXj49UlOKnj7zIv0yM/wxj2685rg65W9vja89ZwX6Ze7uLBb8Gvj7pEOnUWVlfnM3Zn1cnQLKk5eSm57dvD09vBd3Ep6TqA+3avCagqPS8NFr07s7nf5lnnmZmeTRa6Fe6WnBkTuJAakprz7JSQHvtP9Sp7b8FX9d74xPlUXEufEJTvD87OTU0AqbaiOjJobzNrBIekZ8eDKL8zQIMXWPfkoguHt3jlMqbNBkZ+gqCjbk+BlkjIycRlvVZyq75DSX23x+2WJnkV5WxHOizIfjGTPBpHFx8/3R1zT0aKn+8e7Np1LY/HvC+U/J53wydBK/VeDSeXBh5fiXc1g3/Dh07OdgsrcvvrSg9HN9iSrDa2kUyIn+kI5W979nh/nJmbE+zCVgpXPUawPE2ekAEEgt/fjWr+IQhuFXIiV9wOumzj/APwGmBWj8bqftJAigUAaC/PjnGUgfBqmnbWFCEFjW+VHIXCgEeh8oMg0j8hI8g5MYyj2LmUrvYjLgk5hrDxGxQGvoo9Df3hMspEiVJ12cGLEyIdSproTwdFgU/GgkCWJACNcQpYgneISRmawdsd626TIgZMXKlClVBn0qVOLItHSWcMoirlZVZAiTKQMqecIkrKskLmstRbJMchQhwiRKhDxsGqWL2lkUsmUaSVnJXZQgK87CFtagTI0qVQY8ePLjwEBsSonWGT2Ee6eHGeKe9RAp3S9bGJPh76AB0agG1P8fap89vTNGOe0j/k6wxAsAAAA=) format('woff2');unicode-range:U+7D75}
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAANkAA4AAAAABewAAAMQAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0EQgKgxSCXgE2AiQDBgsGAAQgBYNKByAXJBgGG7cEUZQNRp/iiwOe7NQgaFoq7Lq6XMb16Kqzk5gcUlwwxQYHnzC8xvPU0r2/t5RWFOObcKVJUKXpYExcBuWRUSaWYmE8mvP/f05vyPVUAz1ZAsdjKMog/wylqt/UpF0DsGjWn/91NfNX4BFutEJ2AyPa9XvXFuCQmx9YjtIWYqD9/U3+QAlNDDTSxLJ3YVQU4Ji6KLBEA9qYbhxbKKBAI9PeNhRKJFNPREiINLtVMG5PA398erdC/vWFBSgQobVCEIDa3HCTJMpb2YErTZZHo3QoNsrt+mZ/i6POb5sAEbUCtRcCgXzwT4BdAgpIXyQIdNEuqObQ6VutnTF7hwPIoRoPCqji7IJ3gOZQj+Kjv/vC2a5UPrydpRD2eItKvKWkLYxwRnhLyuSUsfc+PzV5l7+sSctd4XymnRgWUgr2uLOr3EvZmcvcHCt1RbPHS+lUDqs/HD/SFlY4qe/Js+p5zmvaZ+qypmQvrLzFv6dg6qL6I/UteZffpflMY8qyxufq3efXIVQIQaeVPyOUGdrg7Cf7IFX8I3L7JgCAgGuw++kECVgizPx2BXUMuoMclIdTHQthdgKDxKL+VXGKvP8XnTJCsPBuU951oK/ZZT/+Jx/KBbIAAKoZTNl7IPGUE8mPEpRGPMKOW5UdJuKXNRQTiQ5jhjqHeTQlqy5iK6iZ8XXcIGQVtZdblFOS1k91CGI615OzYnNyHNpZQZ6B3mmlcbGOxbYBgmZttwSWPMrsWBC/AJ8/bhYIPyVqkKM2wqGpgGEFhNr7/4bmF0eWzQHHIWdwiJfniy4RBK8bcUuQioMYABs8Jg3wYto33tj3j1ebqeFD1jMZN2wzK6dCkU8Jm8nCkJGBSWS1Rzrso+AjmDAFeZIIOXQqhhzLMJZQIkUaaWOYSGqir89kYywZRY+a+XJfSsakMp9krlBf3csuhAJMUweReTz0Lj+lhL4gHd4wrunRF1/oTBmPLDHWMzQwMPVqZe/W9CqiS94AGwmbakjFEQqQivC5osA521WMqDOL+7Pk+HHEsNJt/kA+R7atAAAAAA==) format('woff2');unicode-range:U+6BB5}
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAQQAA4AAAAABzwAAAO9AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0EQgKhWSEVgE2AiQDBgsGAAQgBYNKByAXJBgGG68FAI7CtuUTExzi5E/FxyQevt/v92vfexCTZJVOozEksybaReMbQqRG0wpRk/3/Q57+C9jB3ZyJTganXQYVaT5AXu3r+j+X0/t2du8A5/NAI01kzN+Yw8akNcESDWgvwDSRArdANd2GoO/xA2WmLj38rQLl+gRBRwrKeLDaEk1D4AyH/2YAACm/FougiOwUbQAwOqaLJYiJMBhUqVrjE42lkHWY116A6c0FkAoIByAgHrJH6IUhg7hGmKBxvZBKg8MR8/9bZMp5CMCwB1lOuE5CCb6JQQA72F2ync9YODnS3cvXuzx3XO6wTJJOK6xrXDc5x/yeP+MnXZ5l7BzOR17e1PH8MoqsUK9UL9JmrV/h8uwJqLESk3NVcx0d977MfD0rHZfLOodzz4KCTwfXm3J5/ubLwDUbIHr1nK979gxOJnnAqk3Ox+eiZy2HE4dl7Jw5CSfmaPG8bdf86pDFn9h5Ur2hbssL1zUvfF7UIckMlph5y/mX9RbPJ1XH54aDrez6bQUyeXLHYeE7ggdeeKa0LOen6tuS6r0vvQrLEZ8/d3kpjN9AfNv2eZ06ryI/KcmolacElhyohuq3/GysArmSFEaK0hBMXj6Ly8ilvKyQKCYmCVqVui5u8S9gYwcQZ7usp2pZuk6gGQH2phW55S82SLwzWRSeXrhXCS/oHpO3uEMRKKpeI+smX2tini4/KQ8KCDAZjTJxpyyH3tvHxtEzacyFC1fRksBQ9RJtmXLpULFb4pZXV393KLwLJeQvfvz2l3UaqcKbvbzwqihSZCsJgaUFgREZ5e/CKmjSObRLVRvM8mTnzENZLg6Zm6aFEf1o1n+NT9r5B+bYkgK1k2JaMqlwRVDBr+L4Qtk4xTvviKddQ3Rh/ORJ2loXKqHSq2g11Wma3FEfP5bFalEt1FoGaQwZAwCBvG1NKfs3pN067T9dgX2Cx2OJw4AXV5tcSP9/EbuA2QEoloEgFYZfkb8aFpJfgCAwvLjR6xFkvpVgx+JzJeZgIjHAOdgLodK5kKn2LOSGfBOSzvAUirRHChb7nuchl47eaEa9uvUw4cSIWr0c3goSNkYyg3S6l3OqGOn0kWgx3myKjj32Z41knCA9TEz0ZCkiRWJlUXMpNCJo6Qx6aJkIMjOaqF/KLdmyBXSGmAkWhsMBOcxVq5ctKOkg4Qia7BTRvTUkQgULIsZGeKNFyU9T1eI1KpWKGRPeW/3iOH1dZr+st9IhLkP3p9oxQuL/dTAkN2oB+Rq2eL6OvVqSmB8G4r/xrWsDAAA=) format('woff2');unicode-range:U+7D44}
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAANIAA4AAAAABewAAAL3AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0EQgKgxSCXwE2AiQDBgsGAAQgBYNKByAXJBgGG7gECJ4D7uwQJy6NOXn8F4u4sIghR1aMiD72ur2XVtRXSSiK8V34VhQoF0VVTIzDOVw0g8XIP7jWdi9mDFPfHaZvvkMlfaKpJUozqYSqoQMPsd98iFmikiAU8Y5PzLKYh7i0vuvqeUda2uonIVLAp07lAEVoYkBDGpHcW+Y8n7PVscEqWvDitEW9aIUKFFKvbUu8MIuxJgwxGSI991WBMQeSMOINbQhIeiewD+iwQFsFQFdyJ9qgh1oS9wPgYh2XepCTNBY8ZNrD40ArqFq/8gCSwf8FugsiCBCQL/E92MeEAogNJgGRxT6g2w7WP9W2kz5PIQAb7/QYKKBrsBtCvsFDUJ3xEztrfOUi6l3wYt0RULuHzoNTZ2MsZrDZyyfykthSHl71bc+Pz8/jJfsese7YF0beCkfn7vwZh3v77qN9F2BLtJcsF9bXPcaUbRet6Xf3wD2uwz1bLncWzefbZM9xfOIpFMQ9vvDwR1/5NZRaPlaKT1I8PmnjuQj1QKb5ZsV3mx5ASSmVMxxmVNOMbHVjQ8zBvKD1J1Fxv+ZGh1mJI7KBx2ug+Ind1Cr+LDOuhsb90jijrJjLZZt8WkGYR1n5fCvJ45/tcf4M+G21AkFd4/tPk1Cl5BQZZfkscUA+ubhDNIOQpEadNRU0IHFD1rl3+bKpcVjdDgCBjuso9jLvu8FQ9j/UML+A34szAf7daplurySzEhagTwFBd0EYnQqtpjrbBAAgki+6TSOg2FBAUOcGPGESKR+wBULClC1SzPlDOhz6Q7qsYkF6LFLyXp9VEKjlFzAvxMnOAYNyZD0uhBzIyg6EWS9YOw0BdQnxc7GagkHVaJiDX0gYlJT3DhYQViJTJjsnzIE2KcNU6siZwiZgYbR5E9z8MhWOrIGfD5YsDTTBwwMeDG43xPqGrOwMDqdliNvDikdoHhNCcmXIliVLqV7IgFaZ/bYnXWYjVJCnytlwABy7BUuWT9aZKNr2xKFyjBB/wnT+XFKhV23nCvJ3vC4e) format('woff2');unicode-range:U+7ACB}
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAKAAA4AAAAABWAAAAItAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHFoGYAA0EQgKgViBLAE2AiQDCAsIAAQgBYNKByAXJBgIGzkEIK4GbGMy5jCy6WVmaxW1sw+xO3x6EeM9ioioNaxnb4OgCMsjKJZxccDytUajo0nGuNzWmqWgy7oTWQIHgM/yCHOzm3swtsLoJyBvf1uSbGkcaYBxQPEC3QWYcWKB7Lx4E+faOLjDxrvZRGYlmID5UeVvFIkPtL5JgoTW/xqciA28BTqSIxnpBEcPbhVwNtAeCnDCfSLxK/JbIAm8guk2oaMQ1HbIsHl0KEGvFTPJ9eT0CpnjhkPIqNBSEKU8CIZM+cU9JSAgoujUKYhu0SkiosYn6aBcxQEuM4/semnI/Q0DrravI8x6bU3UjlrDAYG8ZcxJoaDBuJRgXNocUFWhreXBt6GX0ekFDehExS5wDEAFFCWnnM7/yppoD9CBupFXeM+5spMid32HdbUtf1k89vbl1Ia53PTC7iUL6s+V5TR9VoZAIMUFsIkABM18D//TmZu1/m4oNnj/TQ3fE8M2eHBURuGJTgWEWn9uNG2THB0SECY2r64PRALTzQlo6nItJcOIN0pEvzcUgz7RWPWPaipldJjIYFynqbxaIpE/gsNiY6inc/8YvbIZ0BcSIBYHuhGIy6BhaC7GbESQUIWNsYg00NZmcTBbTNWiIYE2ScGk2B+Fh7TFWm6QEKtqQAqfDw3L47xgkAzCN4OuFV98MFhiPoXQ19LV0TH04tWXo2FLRvNEaRqqd+E6yUFCKJD+UZ0CZnur7EwS3w9sdvPz6V+z3CAfR7zQ8hMAAA==) format('woff2');unicode-range:U+FF1A}
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAANkAA4AAAAABigAAAMTAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHEoGYAA0EQgKgyiCUwE2AiQDDAsIAAQgBYNKByAXJBgMG9gEUZQOSoTgx0FO5mqOcMSQZXO3bpnIiraIN0XlD4/iKR6qve7t7SWhtCZUEKo5JKhqu2Y8KoOQOJRHqFiK5Y8HS/zv92tn1Yh+25o1RCV9t/eZ2VQgFWrQkGHKLpOdT/12RFzEDhJb95RPf6rmCwVoWgIa0givd98ypsjEMSlgIQx4wGYHWYGqJeXqNplH0qUhIhIinh1dFBixZyJ5fHh+j+qjwFxUVfgQlaeQTZBHPNWSIaatH9s136NIi/JSngEnWI1rTKIHYAO507OXM2ybviH9/yyovSAQEB/lCGxJoQDMLRqQpm2BWg7sD/6h+D9AAhDRP5EiSNBGwTN4A1ABITbvaLkPqswabBptSw3bntmOzxPPbc9M96AL8wMomdtOPFeb11vX6B2lX2qv2J7RaxUmVWbZrbQG+QnZMcGyLkwXriJ2Wqyf2Sw5ZLgFXUB1c5wz6EJ7xf5SZ9U+l1DFOVOdYzSpdW/LnVscQhdy7dR6sX69dYVJeiOtQbimB9eDr3QMd4yqTk3BYHyV8XokPW0C5eefqokyQZrO9BjDDIEpFQaxmAwToG0lffM07PEgILS2Js+BCQhOHku9v3i62fpSVX16ev6MivepmuYZTXnLM6sVBbW0Jlr18Hokgvby4b8m1QRliuztgRkDo9VjCMZCgTFtgGWLS5D54HgtRF4sMAUmeIKJopu/hHje4OqqhIRGUcalfnatBQCBXH5V7WnPcjXVv3wpG+DzQ+EP4GceoYOxYt6khEFbAUHt/V8B2RhrpoYEACCzYcYLxvnpHYF0IAGC2uw4lxJ1GH2Ax4Uxfa6Y8M2lrl+uWotlrmUlVve1rcU99nh8MyGDRseQiZFE5D4gCl7ScAga3kGuhTwmhYQhO2KMzhOKkFbdHsYXWTU0pDEwuphoQCrFMAUhJNH6jMDiGTbi0H7BxbT1EIHNRgbTyIViiYJXWsoGHN1S7G9jNkFoamBsZGTNnXsvzqzdzfS5n1Ej+tieRIyxAWmZXuykKM1BHbrSMSXx+1feH099OjSXKiAeCAast6yNQw==) format('woff2');unicode-range:U+0033}
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2');unicode-range:U+3066,U+306E,U+307F,U+30AA,U+30AB,U+30B8,U+30C8,U+30D2,U+30D7,U+30DC,U+30DE,U+30E1,U+30E9,U+30EB,U+30ED,U+30F3,U+30FC}
+@font-face{font-family:'Yomogi Embed';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAAMsAA4AAAAABdAAAALZAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHCoGYAA0EQgKgniCQAE2AiQDBgsGAAQgBYNKByAXJBgGG5kEUZTuRQDiR2JszOpxiAhL067cDW8av8fz+Hvdue8/xhqK+ErGdsiixlZLyMY3SLTELgvx+PpQf+abP9ltuwYD+KeSbpRv8jWpBfTBmzygNJCLgUYayQ5GhVn2jj0KLNGoBC6fqwkFlEaovdu3zqajSzW+VTBsSxrmtKWLC59X1Sg7wnCg5wIA1OZKlqGP8sYIAWdcLTcoSBaYGhTWPhd1ou6xFi+gDtc8qF0SBwjkszzAJooCCGdRQcixCao7PB64XFO06RICKOYtHqCAin50wDu0CPRvF3BkxP7Eo1F32rZcSVoN2Bq+LsmDpyEhQjC9LYJ4GOLpqZ78DjcOnVx50kK2p4LrlWutEYO5zPbTqWs9j6ZtuZHErEvhb4vcmMwjW+6YYiEbQk8/r6Tc/dsQkOmp28Mh8iQeniDgEg+exgPKaHTKr/qHa8SrCJ36qj4oMf8VBHvqgv19Cvw2bGn0y0/YstkvwdsnoGg3BA/j62nRk8l6Ox2ZFNCcd8x7d67tbbz/rYIk2q+Aj/ioKZ/27Nndvjl67hi2MWvFxYqunJfnp19Muz/9e1JTekHSDNKXlJg/iznkz3GkHPyfv0i0/Lxoibvw0kfZAo60WrpQNss3QNAsbdg0dNkOhW/V/6HoJ/g6UuoE+I3wa0RdbzfdQaMB/QoItev8AM2fQ3XNDoSgONEziQmKDveKBNI24AKVOgx8wJWJUR9MMe6HabR8Y6rVxDB9llMxrd9quGjEchhvBBMDo1HiFMg7ahyuEeiuFmHZsAxM4vQZgWWmozFKnHqjjWLEGmGkOGmppoziMFKFXLkMTEYxGk0thyahkWsklQOMbB5PxYKVW+zdFiy7UdJliaNiZRX3WDLSgHQq0KExUNbKIXWADr4dzUplhEI58uXJU2kQl0inypCCbEq6peIIv3DdSCYsu7gC+ZMqlMj2NqHFnEmQf6fXepzWlthcRb6N9mQQAAA=) format('woff2');unicode-range:U+633F}
+:root{
+  --bg:#FAF6EF; --card:#FFFFFF; --ink:#3B2F25; --sub:#7A6A5C; --line:#E7DCCD;
+  --brand:#C8742F; --chip:#F3E9DC; --chip-on:#F0C99F;
+  --spice:#B3261E; --spice-ink:#FFFFFF;
+  --blue:#5E7A8C; --blue-bg:#E5ECF0; --blue-ink:#3E5666;
+  --code:#FFFFFF;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1F1A16; --card:#2A231E; --ink:#F1E7DC; --sub:#B9A898; --line:#43382F;
+    --brand:#E0914C; --chip:#3A3029; --chip-on:#7A5332;
+    --spice:#E0574B; --spice-ink:#FFFFFF;
+    --blue:#8FA9BA; --blue-bg:#2A3640; --blue-ink:#C9D7E0;
+    --code:#241E1A;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1F1A16; --card:#2A231E; --ink:#F1E7DC; --sub:#B9A898; --line:#43382F;
+  --brand:#E0914C; --chip:#3A3029; --chip-on:#7A5332;
+  --spice:#E0574B; --spice-ink:#FFFFFF;
+  --blue:#8FA9BA; --blue-bg:#2A3640; --blue-ink:#C9D7E0;
+  --code:#241E1A;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;line-height:1.8;font-size:15px}
+main{max-width:720px;margin:0 auto;padding:28px 16px 130px}
+h1,h2{font-family:"Yomogi Embed","Yomogi","Zen Maru Gothic",sans-serif;font-weight:400}
+h1{font-size:1.6rem;margin:0 0 6px;line-height:1.4}
+h2{font-size:1.3rem;margin:48px 0 8px;padding-top:28px;border-top:2px dashed var(--line)}
+h3{font-size:1rem;font-weight:500;margin:28px 0 4px}
+.lead{margin:0 0 16px;font-size:.95rem}
+.lead-hint{background:var(--blue-bg);color:var(--blue-ink);border-radius:10px;padding:10px 14px;font-size:.87rem;margin:0 0 20px}
+.lead-hint b{font-family:"Yomogi Embed","Yomogi",sans-serif;font-weight:400;font-size:1rem}
+.note{color:var(--sub);font-size:.87rem;margin:0 0 10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.q .t{display:block;font-weight:500;margin-bottom:4px}
+.q .hint{color:var(--sub);font-size:.87rem;margin:0 0 10px}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);
+  border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--brand)}
+textarea{min-height:84px;resize:vertical}
+input[type=radio],input[type=checkbox]{accent-color:var(--spice)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--chip);color:var(--ink);
+  border-radius:999px;padding:5px 14px;cursor:pointer}
+.chip.on{background:var(--chip-on);border-color:var(--spice)}
+.radios{display:flex;flex-direction:column;gap:6px}
+.radios label{display:flex;gap:8px;align-items:center;cursor:pointer}
+.btn{display:block;width:100%;font:inherit;font-weight:500;border:0;border-radius:999px;
+  background:var(--spice);color:var(--spice-ink);padding:14px;cursor:pointer;margin-top:10px;font-size:1rem}
+.btn.copy,.btn.sub{background:transparent;color:var(--brand);border:1px solid var(--brand);padding:12px}
+.out{display:none;margin-top:16px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--code);border:1px solid var(--line);
+  border-radius:12px;padding:14px;font-size:.85rem;max-height:420px;overflow:auto;margin:0;font-family:inherit}
+.steps{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px 14px 38px;margin:0 0 24px;font-size:.9rem}
+.steps li::marker{color:var(--brand);font-weight:500}
+.toast{color:var(--blue);font-weight:500;text-align:center;min-height:1.5em;margin-top:6px;font-size:.9rem}
+.q{scroll-margin-top:16px;transition:border-color .3s, box-shadow .3s}
+.q.flash{border-color:var(--brand);box-shadow:0 0 0 2px var(--chip-on)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);
+  padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+.bar-in{max-width:720px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.bar-sum{flex:1;min-width:0;font-size:.8rem;color:var(--sub);line-height:1.45;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.bar-sum.stepmode{display:block;-webkit-line-clamp:unset;overflow:visible}
+.bar-sum .jump{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;
+  text-decoration:underline dotted;text-underline-offset:3px;text-decoration-color:var(--brand)}
+.bar-sum .jump.main{color:var(--ink);font-weight:500}
+.bar-sum .steprow{display:flex;gap:4px;margin-top:3px}
+.bar-sum .stepno{font:inherit;font-size:.8rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);
+  border-radius:999px;padding:0 8px;cursor:pointer;line-height:1.6}
+.bar-sum .stepno.on{background:var(--chip-on);border-color:var(--spice)}
+.bar-btn{flex:none;font:inherit;font-weight:500;font-size:.88rem;background:var(--card);color:var(--brand);
+  border:1px solid var(--brand);border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+  <h1>🫙 ボトルジオラマ プロンプトメーカー</h1>
+  <p class="lead">質問に答えるだけで、ガラスボトルの中のミニチュア作品を作るChatGPT用プロンプトができます。</p>
+  <p class="lead-hint"><b>ヒント：</b>わからない項目は空欄のままで大丈夫です（AIにおまかせになります）。</p>
+
+  <ol class="steps">
+    <li>下の9つの質問に答える</li>
+    <li>「プロンプトを作る」を押して、できた文をコピーする</li>
+    <li>ChatGPTに画像を添付し、コピーした文を貼って送信する</li>
+    <li>組み立て場面の挿絵も欲しいときは、ページ下の「組み立て挿絵の3段階プロンプト」へ</li>
+  </ol>
+
+  <div class="q" id="card-outfit">
+    <label class="t" for="q1">Q1. 添付する画像と、その役割</label>
+    <p class="hint">1枚ずつ「誰（何）の画像か」を書きます。画像がなければ、登場させたいキャラクターの見た目を書いてください。</p>
+    <textarea id="q1" placeholder="例：1枚目＝主人公のキャラクター（メガネの女の子）、2枚目＝飼っている柴犬"></textarea>
+    <span class="t" style="margin-top:14px">キャラクターの服装</span>
+    <p class="hint">顔や髪型はそのままで、服だけ舞台に合わせて着替えさせることができます。</p>
+    <div class="radios">
+      <label><input type="radio" name="outfit" value="auto" checked> おまかせ（雪の村・クリスマス・お正月など、季節感のある舞台なら着替える）</label>
+      <label><input type="radio" name="outfit" value="change"> いつも舞台に合わせて着替える</label>
+      <label><input type="radio" name="outfit" value="keep"> 添付画像の服のまま</label>
+      <label><input type="radio" name="outfit" value="custom"> 自分で決める</label>
+    </div>
+    <input type="text" id="outfit-text" placeholder="例：赤いダッフルコートとニット帽" style="margin-top:8px">
+  </div>
+
+  <div class="q" id="card-stage">
+    <label class="t" for="q2">Q2. ボトルの中の舞台</label>
+    <input type="text" id="q2" placeholder="例：秋の森">
+    <div class="chips" data-for="q2">
+      <button class="chip">秋の森</button><button class="chip">雪の村</button><button class="chip">海辺の港町</button>
+      <button class="chip">秘密の図書館</button><button class="chip">花いっぱいの庭園</button><button class="chip">夜景の見えるラウンジ</button>
+      <button class="chip">クリスマスマーケット</button><button class="chip">日本のお正月</button><button class="chip">富士山とこたつのお正月</button>
+      
+      <button class="chip">小さなパン屋さん</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <label class="t" for="q3">Q3. キャラクターがしていること</label>
+    <input type="text" id="q3" placeholder="例：木の下で本を読む">
+    <div class="chips" data-for="q3">
+      <button class="chip">本を読む</button><button class="chip">犬と散歩する</button><button class="chip">焚き火を囲む</button>
+      <button class="chip">お茶を飲む</button><button class="chip">乾杯する</button><button class="chip">花を摘む</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <label class="t" for="q4">Q4. 入れたい小物</label>
+    <input type="text" id="q4" placeholder="例：ランタン、小川と橋">
+    <div class="chips" data-for="q4" data-multi="1">
+      <button class="chip">ランタン</button><button class="chip">小川と橋</button><button class="chip">キノコ</button>
+      <button class="chip">ケーキ</button><button class="chip">街灯</button><button class="chip">古い時計</button>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="t">Q5. フィギュアの頭身</span>
+    <div class="radios">
+      <label><input type="radio" name="q5" value="2〜3頭身のかわいいデフォルメフィギュア" checked> A：2〜3頭身のかわいいデフォルメ</label>
+      <label><input type="radio" name="q5" value="大人っぽい等身のフィギュア"> B：大人っぽい等身</label>
+    </div>
+  </div>
+
+  <div class="q">
+    <label class="t" for="q6">Q6. 時間帯と光の雰囲気</label>
+    <input type="text" id="q6" placeholder="例：やわらかい昼の光">
+    <div class="chips" data-for="q6">
+      <button class="chip">やわらかい昼の光</button><button class="chip">夕焼け</button>
+      <button class="chip">夜のあたたかい灯り</button><button class="chip">雪明かり</button>
+    </div>
+  </div>
+
+  <div class="q" id="card-aspect">
+    <span class="t">Q7. 画像の縦横比</span>
+    <p class="hint">縦長 2:3 はスマホの待ち受けなどにおすすめです。ただし、ページ下の組み立て挿絵は横長のボトル専用なので、縦長では使えません。</p>
+    <div class="radios">
+      <label><input type="radio" name="q7" value="横長 3:2" checked> 横長 3:2</label>
+      <label><input type="radio" name="q7" value="横長 1.91:1（noteの見出し画像用）"> 横長 1.91:1（noteの見出し画像用）</label>
+      <label><input type="radio" name="q7" value="正方形 1:1"> 正方形 1:1</label>
+      <label><input type="radio" name="q7" value="縦長 2:3"> 縦長 2:3</label>
+    </div>
+  </div>
+
+  <div class="q">
+    <span class="t">Q8. キャラクターの利き手</span>
+    <p class="hint">組み立て場面の挿絵を作るとき、ボトルの向きをそろえるために使います。わからなければ右利きのままでOKです。</p>
+    <div class="radios">
+      <label><input type="radio" name="q8" value="右" checked> 右利き（ボトルの口は画面の左）</label>
+      <label><input type="radio" name="q8" value="左"> 左利き（ボトルの口は画面の右）</label>
+    </div>
+  </div>
+
+  <div class="q">
+    <label class="t" for="q9">Q9. 好きな文字を入れる（入れたい人だけ）</label>
+    <p class="hint">作品名や自分の名前などを、台座のプレートかタグに入れられます。短いアルファベットがきれいに出やすいです。空欄なら入りません。</p>
+    <input type="text" id="q9" placeholder="例：AUTUMN FOREST">
+    <div class="radios" style="margin-top:10px">
+      <label><input type="radio" name="q9p" value="plate" checked> 台座の正面のプレート</label>
+      <label><input type="radio" name="q9p" value="tag"> コルクに結んだタグ</label>
+    </div>
+  </div>
+
+  <button class="btn" id="make">プロンプトを作る</button>
+
+  <section class="out" id="out">
+    <pre id="prompt"></pre>
+    <button class="btn copy" data-target="prompt">コピーする</button>
+    <div class="toast" id="toast-prompt"></div>
+
+    <h3>完成品（ボトルの画像）を直したいとき</h3>
+    <p class="lead-hint"><b>ヒント：</b>できあがった画像を画像1として添付し、同じチャットで送ってください。直すのは1回に1か所ずつがコツです。組み立て挿絵の直し方は、ページ下の挿絵プロンプトの下にあります。</p>
+
+    <p class="note">キャラクターが似ていないとき</p>
+    <pre id="fixa">以下に従って画像を修正
+
+画像1＝直したい画像。
+画像2＝キャラクターの画像（もう一度添付）。顔立ちと髪のお手本。画像2の服装、背景、ポーズは持ち込まない。
+
+CHANGE ONLY：ボトルの中のキャラクターのフィギュアの顔と髪だけを直す。顔立ち、髪型、髪色、目を画像2に合わせる。服装は画像1のまま（舞台に合わせて着替えた服もそのまま残す）。
+
+PRESERVE：それ以外すべて（ポーズ、ボトル、中のジオラマ、小物、台座、署名、光、構図、縦横比）</pre>
+    <button class="btn copy" data-target="fixa">この直し方をコピー</button>
+    <div class="toast" id="toast-fixa"></div>
+
+    <p class="note" style="margin-top:20px">そのほかを直したいとき（○○を書き換えて使います）</p>
+    <pre id="fixb">以下に従って画像を修正
+
+画像1＝直したい画像。
+
+CHANGE ONLY：○○だけを直す。○○を○○にする。
+（例：台座の焼き印だけを直す。文字を「AKASHIBA LAB」にして、つづりを正確に。）
+（例：ボトルの大きさだけを直す。ボトル全体が画面に収まるように少し小さくする。）
+
+PRESERVE：それ以外すべて（キャラクター、ボトル、中のジオラマ、小物、光、構図、縦横比）</pre>
+    <button class="btn copy" data-target="fixb">この直し方をコピー</button>
+    <div class="toast" id="toast-fixb"></div>
+
+    <button class="btn sub" id="reset" style="margin-top:24px">最初からやり直す</button>
+  </section>
+
+  <h2 id="steps-head">🔧 組み立て挿絵の3段階プロンプト</h2>
+  <p class="lead-hint"><b>ヒント：</b>組み立て挿絵は、横長（3:2、1.91:1）か正方形で作った、横置きのボトルの完成品専用です。縦長 2:3 で作った完成品には使えません。</p>
+  <p class="lead-hint" id="vwarn" style="display:none;background:var(--chip-on);color:var(--ink)"><b>ちゅうい：</b>いまQ7で縦長 2:3 が選ばれています。挿絵の3枚目で完成品を添付すると、ボトルの向きが合いません。</p>
+  <p class="note">キャラクターが作業机でボトルを組み立てる挿絵を、はじまり・途中・できあがりの3枚で作ります。見守るサブキャラクターを1体入れることもできます。上のQ8で選んだ利き手に合わせて、手・ボトルの向き・サブキャラクターの位置が自動で入れ替わります。3枚とも同じチャットで続けて作ってください。ここまでスクロールすると、画面の下の帯が挿絵用に変わり、1枚目→2枚目→3枚目の順にコピーできます。</p>
+
+  <div class="q" id="card-sub">
+    <label class="t" for="sub">見守るサブキャラクター（入れたい人だけ）</label>
+    <p class="hint">作業をそばで見守る相棒を1体入れられます。空欄なら、キャラクター1人だけの挿絵になります。</p>
+    <input type="text" id="sub" placeholder="例：子犬の柴犬">
+    <div class="chips" data-for="sub">
+      <button class="chip">子犬の柴犬</button><button class="chip">子猫</button><button class="chip">小鳥</button><button class="chip">うさぎ</button>
+    </div>
+    <div class="radios" style="margin-top:10px">
+      <label><input type="checkbox" id="sub-img"> サブキャラクターの画像も添付する（画像2）</label>
+    </div>
+  </div>
+
+  <button class="btn" id="make-steps">挿絵プロンプトを作る</button>
+
+  <section class="out" id="out-steps">
+    <h3>1枚目：はじまり（最初の部品を入れる前）</h3>
+    <p class="note">キャラクターの画像を画像1、サブキャラクターの画像を添付する場合は画像2として添付します。</p>
+    <pre id="step1"></pre>
+    <button class="btn copy" data-target="step1">1枚目をコピー</button>
+    <div class="toast" id="toast-step1"></div>
+
+    <h3>2枚目：途中（次の部品を入れる前）</h3>
+    <p class="note">1枚目でできた画像を画像1として添付します。</p>
+    <pre id="step2"></pre>
+    <button class="btn copy" data-target="step2">2枚目をコピー</button>
+    <div class="toast" id="toast-step2"></div>
+
+    <h3>3枚目：できあがり</h3>
+    <p class="note">2枚目でできた画像を画像1、上のプロンプトで作った完成品の画像を画像2として添付します。完成品は、同じ利き手を選んで作ったものを使ってください。</p>
+    <pre id="step3"></pre>
+    <button class="btn copy" data-target="step3">3枚目をコピー</button>
+    <div class="toast" id="toast-step3"></div>
+
+    <h3>組み立て挿絵がうまくいかないときの直し方</h3>
+    <p class="lead-hint"><b>ヒント：</b>ここは組み立て挿絵（1〜3枚目）専用の直し方です。組み立ての場面は、画像生成AIがとても苦手な構図です。1回でうまくいかなくても大丈夫。失敗した画像を画像1として添付し、合う直し方を同じチャットで送ってください。直すのは1回に1か所ずつがコツです。</p>
+
+    <p class="note">ピンセットがガラスを突き抜けた・ボトルに穴があいたとき</p>
+    <pre id="fix1"></pre>
+    <button class="btn copy" data-target="fix1">この直し方をコピー</button>
+    <div class="toast" id="toast-fix1"></div>
+
+    <p class="note" style="margin-top:20px">1枚目・2枚目で、コルク栓が先についてしまったとき</p>
+    <pre id="fix2"></pre>
+    <button class="btn copy" data-target="fix2">この直し方をコピー</button>
+    <div class="toast" id="toast-fix2"></div>
+
+    <p class="note" style="margin-top:20px">3枚目で、部品が消えた・完成品と中身が違うとき</p>
+    <pre id="fix3"></pre>
+    <button class="btn copy" data-target="fix3">この直し方をコピー</button>
+    <div class="toast" id="toast-fix3"></div>
+
+    <p class="note" style="margin-top:20px">キャラクターの顔をキャラクターシートに寄せたいとき（服装は変えずに）</p>
+    <pre id="fix4"></pre>
+    <button class="btn copy" data-target="fix4">この直し方をコピー</button>
+    <div class="toast" id="toast-fix4"></div>
+  </section>
+</main>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-sum" id="bar-sum"></div>
+    <button class="bar-btn" id="bar-copy">プロンプトをコピー</button>
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.chips').forEach(function(box){
+  var input = document.getElementById(box.dataset.for);
+  var multi = box.dataset.multi === '1';
+  box.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var word = chip.textContent;
+      if (multi){
+        var list = input.value.split('、').map(function(s){return s.trim();}).filter(Boolean);
+        var i = list.indexOf(word);
+        if (i >= 0){ list.splice(i,1); chip.classList.remove('on'); }
+        else { list.push(word); chip.classList.add('on'); }
+        input.value = list.join('、');
+      } else {
+        box.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+        chip.classList.add('on');
+        input.value = word;
+      }
+    });
+  });
+});
+
+function val(id, fallback){
+  var v = document.getElementById(id).value.trim();
+  return v ? v : fallback;
+}
+function radio(name){
+  return document.querySelector('input[name="'+name+'"]:checked').value;
+}
+
+// 利き手から、手・ボトルの向き・子犬柴の位置を決める
+function sides(){
+  var right = radio('q8') === '右';
+  return {
+    right: right,
+    hand: right ? '右手' : '左手',
+    other: right ? '左手' : '右手',
+    mouth: right ? '左' : '右',
+    bottom: right ? '右' : '左',
+    dog: right ? '右手前' : '左手前'
+  };
+}
+
+function build(){
+  var q1 = val('q1', '添付なし。舞台に合うキャラクターを1人、控えめなデザインで作る');
+  var q2 = val('q2', 'おまかせ（キャラクターに似合う舞台を選ぶ）');
+  var q3 = val('q3', 'おまかせ（舞台に合う自然な行動にする）');
+  var q4 = val('q4', 'おまかせ（舞台になじむものを少しだけ加える）');
+  var q5 = radio('q5');
+  var q6 = val('q6', 'おまかせ（舞台に合う光にする）');
+  var q7 = radio('q7');
+  var s = sides();
+  var vertical = q7.indexOf('縦長') >= 0;
+  var q9 = document.getElementById('q9').value.trim();
+  var onTag = radio('q9p') === 'tag';
+  var place = onTag ? 'コルクに結んだ小さなタグ' : '木製台座の正面の小さな真鍮プレート';
+  var op = outfitPlan();
+  var keepClothes = op.type === 'keep';
+  var keepSame = '着替えても、元の服の色や特徴的な小物（マフラー、リボン、アクセサリーなど）を少し残し、ひと目で同じキャラクターだとわかるようにする。動物・相棒の見た目は変えない（季節の小物を1つ身につける程度はよい）。';
+  var outfitLines = keepClothes ? [] :
+    op.type === 'change' ? ['# 服装', 'キャラクターの服装を「' + op.wear + '」に着替える。' + keepSame, ''] :
+    op.type === 'fit'    ? ['# 服装', 'キャラクターの服装を、舞台「' + op.stage + '」と、その季節や行事に合う服に着替える。' + keepSame, ''] :
+                           ['# 服装', '舞台「' + op.stage + '」に季節感や行事の雰囲気（冬の雪、クリスマス、お正月、春の桜や花、夏の海、夏祭り、秋の紅葉、ハロウィンなど）があれば、キャラクターの服装をそれに合う服に着替える。' + keepSame + 'そうした雰囲気がない舞台なら、参照画像の服装のままにする。', ''];
+
+  return [
+'# Prompt by 考える赤柴（note）※この行は画像に描かない',
+'',
+'以下の仕様で画像を1枚生成してください。',
+'',
+'あなたは、ミニチュア造形作家・フィギュア原型師・プロダクトフォトグラファーです。',
+'透明なガラスボトルの中に精巧なミニチュアジオラマを封じ込めた作品写真を作ります。',
+'',
+'# 今回の内容',
+'・参照画像と役割：' + q1,
+'・舞台：' + q2,
+'・キャラクターの行動：' + q3,
+'・入れたい小物：' + q4,
+'・フィギュアの頭身：' + q5,
+'・時間帯と光：' + q6,
+'・縦横比：' + q7,
+'',
+'# 参照画像の扱い',
+keepClothes ? '・キャラクター画像：顔立ち、髪型、髪色、目、耳、服装、アクセサリー、配色を忠実に保つ。複数いる場合はそれぞれの特徴を混ぜない'
+            : '・キャラクター画像：顔立ち、髪型、髪色、目、耳、メガネやアクセサリー、配色の特徴を忠実に保つ。服装だけは下の「# 服装」に従って着替える。複数いる場合はそれぞれの特徴を混ぜない',
+'・動物・相棒の画像：外見と特徴を忠実に再現する',
+'・背景の参考画像：世界観やモチーフだけを参考にし、構図はボトル内に収まる立体空間として組み直す',
+'・キャラクター画像に写っている背景を勝手に持ち込まない',
+'',
+].concat(outfitLines).concat([
+'# フィギュアの質感',
+'すべてのキャラクターと動物は、高品質な塗装済み樹脂製コレクターズフィギュアとして作る。',
+'Premium painted resin collectible figures, smooth molded surfaces, delicately sculpted hair strands and clothing folds, precisely painted faces, subtle satin-gloss finish, soft specular highlights.',
+'頭身は「' + q5 + '」に統一する。',
+'',
+'# ジオラマ',
+'地面・植物・建物・家具・小物すべてを、実際に作られたミニチュア模型として立体的に作る。',
+'前景・中景・奥の3層で奥行きを出す。主役はキャラクター。小物は詰め込みすぎず、キャラクターを隠さない。',
+'',
+'# ガラスボトル',
+'曲線の美しい透明な大型ガラスボトル。厚みのあるガラスのふち、自然な屈折と映り込みを表現する。コルク栓、小さな木製の台座、麻ひもと小さなタグ' + ((q9 && onTag) ? '。' : '（タグは無地か簡単な模様のみ）。'),
+vertical ? 'ボトルは縦長の比率に合わせて立てた形にする。'
+         : 'ボトルは横置きのボトルシップ型にする。ボトルの口とコルク栓は画面の' + s.mouth + '、底は画面の' + s.bottom + 'に向ける。',
+'ボトル全体を画面内に収める。',
+'',
+'# 署名',
+'木製台座の正面の右下の隅に、小さな焼き印で「AKASHIBA LAB」と入れる。作品の作者の刻印のように控えめに、小さく。文字は1回だけ、つづりを正確に。',
+'',
+q9 ? '# 入れる文字' : null,
+q9 ? place + 'に「' + q9 + '」と入れる。文字は1回だけ、つづりを正確に、くっきり読める大きさで。' : null,
+q9 ? '' : null,
+'# 撮影',
+'完成したミニチュア作品を実際に撮影したような、写真のようにリアルな商品写真。',
+'光と色は「' + q6 + '」に合わせる。',
+'ピント：後ろの背景だけをやわらかくぼかし、ボトルと中のジオラマ全体にはくっきりピントを合わせる。',
+'縦横比は ' + q7 + ' にする。',
+'',
+'# 禁止事項',
+keepClothes ? '・キャラクターのデザインや人数を変えない' : '・キャラクターの顔立ち、髪型、髪色、人数を変えない（服装は「# 服装」のとおりに着替えてよい）',
+'・添付画像や上の内容にない人物・動物（鳥や小動物も含む）を加えない',
+'・顔や手足を不自然に崩さない',
+'・ぬいぐるみ、粘土、安っぽいプラスチック玩具、平面イラスト、水彩画の質感にしない',
+q9 ? '・署名「AKASHIBA LAB」と「' + q9 + '」以外の文字、ロゴ、透かしを入れない'
+   : '・署名「AKASHIBA LAB」以外の文字、ロゴ、透かしを入れない。台座の正面にプレートや銘板をつけない',
+'・ボトルを画面の端で切らない',
+vertical ? null : '・ボトルの左右の向きを変えない',
+'',
+'# 生成したあと',
+'「直したいところがあれば、1か所ずつ教えてください」と聞く。',
+'直すときは、指定された1か所だけを変え、それ以外（キャラクター、構図、ボトル、光）はそのまま保つ。'
+  ]).filter(function(line){ return line !== null; }).join('\n');
+}
+
+// 舞台ごとの服装（season:true は季節感のある舞台）
+var OUTFITS = {
+  '秋の森':           {wear:'秋らしいニットのカーディガンと、あたたかい色のマフラー', season:true},
+  '雪の村':           {wear:'ダッフルコート、ニット帽、手袋、マフラーの冬支度', season:true},
+  '海辺の港町':       {wear:'潮風に合う、軽やかなシャツやパーカー', season:false},
+  '秘密の図書館':     {wear:'落ち着いた色のカーディガンやベスト', season:false},
+  '花いっぱいの庭園': {wear:'春らしい、軽やかなブラウスやワンピース', season:true},
+  '夜景の見えるラウンジ': {wear:'少しドレスアップした、大人っぽい服', season:false},
+  'クリスマスマーケット': {wear:'赤や緑の入ったあたたかいコート、マフラー、ニット帽', season:true},
+  '日本のお正月':     {wear:'華やかな着物（晴れ着）', season:true},
+  '富士山とこたつのお正月': {wear:'あたたかい部屋着の上に、はんてん（綿入れ）', season:true},
+  '小さなパン屋さん': {wear:'袖をまくったシャツと、パン屋さんのエプロン', season:false}
+};
+function outfitPlan(){
+  var mode = radio('outfit');
+  var custom = document.getElementById('outfit-text').value.trim();
+  var stage = document.getElementById('q2').value.trim();
+  var o = OUTFITS[stage];
+  if (mode === 'keep') return {type:'keep'};
+  if (mode === 'custom' && custom) return {type:'change', wear:custom};
+  if (mode === 'change') return o ? {type:'change', wear:o.wear} : {type:'fit', stage:stage};
+  // おまかせ（または「自分で決める」が空欄）
+  if (o) return o.season ? {type:'change', wear:o.wear} : {type:'keep'};
+  return stage ? {type:'auto', stage:stage} : {type:'keep'};
+}
+
+// 舞台ごとの、挿絵で使う部品
+var KITS = {
+  '秋の森':       {first:'丸めた苔のシート', base:'ボトルの底に苔のシートを敷いている', tray:'苔・小石・赤いキノコ・紅葉の木のパーツ', mid:'苔の地面、小石、奥に小川と小さな滝', item:'小さな紅葉の木のミニチュア', colors:'オレンジ、茶色、苔の緑'},
+  '雪の村':       {first:'白い雪の地面パーツ', base:'ボトルの底に白い雪のパウダーを敷いている', tray:'雪のパウダー・三角屋根の小さな家・もみの木・雪だるまのパーツ', mid:'雪の地面、雪をかぶった小さな家が2〜3軒、細い小道', item:'雪をかぶった小さなもみの木のミニチュア', colors:'雪の白、くすんだ青、窓明かりのオレンジ'},
+  '海辺の港町':   {first:'砂の地面パーツ', base:'ボトルの底に白い砂を敷いている', tray:'砂・小石・小さな桟橋・小舟・灯台のパーツ', mid:'砂浜、青く透きとおった樹脂の海、小さな桟橋', item:'小さな灯台のミニチュア', colors:'砂のベージュ、海の青緑、白'},
+  '秘密の図書館': {first:'木の床板のパーツ', base:'ボトルの底に木の床板のパーツを並べている', tray:'床板・小さな本棚・豆本・はしご・地球儀のパーツ', mid:'木の床、壁ぎわの小さな本棚、積まれた豆本', item:'小さな木のはしごのミニチュア', colors:'古い紙の生成り、深い茶色、ランプの琥珀色'},
+  '花いっぱいの庭園': {first:'芝生のシート', base:'ボトルの底に芝生のシートを敷いている', tray:'芝生・小石の小道・色とりどりの小花・アーチのパーツ', mid:'芝生の地面、小石の小道、花壇の小花', item:'小さなバラのアーチのミニチュア', colors:'若草色、やわらかいピンク、クリーム色'},
+  '夜景の見えるラウンジ': {first:'床タイルのパーツ', base:'ボトルの底に小さな床のタイルを並べている', tray:'床タイル・小さなソファ・ローテーブル・観葉植物・ビルの夜景の背景板のパーツ', mid:'タイルの床、小さなソファとローテーブル、奥にビルの夜景の背景板', item:'小さな観葉植物の鉢のミニチュア', colors:'深い紺、金色の灯り、ベルベットの赤'},
+  'クリスマスマーケット': {first:'雪の石畳パーツ', base:'ボトルの底に雪をかぶった石畳のパーツを敷いている', tray:'石畳・木の屋台・小さなクリスマスツリー・電飾・ホットワインのカップのパーツ', mid:'雪の石畳、木の屋台が2〜3軒、屋台をつなぐ電飾', item:'小さなクリスマスツリーのミニチュア', colors:'深い赤、もみの木の緑、電飾の金色'},
+  '日本のお正月': {first:'玉砂利の地面パーツ', base:'ボトルの底に白い玉砂利を敷いている', tray:'玉砂利・小さな鳥居・門松・鏡餅・しめ縄・梅の枝のパーツ', mid:'玉砂利の参道、小さな赤い鳥居、両脇の門松', item:'小さな鏡餅のミニチュア', colors:'朱色、金色、松の緑、白'},
+  '富士山とこたつのお正月': {first:'畳の床パーツ', base:'ボトルの底に小さな畳の床パーツを並べている', tray:'畳・小さなこたつ・座布団・みかんのかご・鏡餅・富士山の背景板のパーツ', mid:'畳の床、ふとんのかかった小さなこたつと座布団、奥に雪をかぶった富士山の背景板', item:'みかんを山盛りにした小さなかごのミニチュア', colors:'畳の若草色、みかんの橙、富士山の白と青'},
+  '小さなパン屋さん': {first:'木の床板のパーツ', base:'ボトルの底に木の床板のパーツを並べている', tray:'床板・木の陳列棚・パンかご・小さなパン・れんがのかまどのパーツ', mid:'木の床、パンの並ぶ陳列棚、奥にれんがのかまど', item:'パンがいっぱいの小さなかごのミニチュア', colors:'こんがりした小麦色、れんがの赤茶、クリーム色'}
+};
+function stageKit(){
+  var stage = document.getElementById('q2').value.trim();
+  var k = KITS[stage];
+  if (!k){
+    var name = stage ? '「' + stage + '」' : '作品の舞台';
+    k = {first:name + 'の地面になる土台のパーツ', base:'ボトルの底に、' + name + 'の地面になる土台のパーツを敷いている', tray:name + 'に合う小さな部品', mid:name + 'の地面と、背景の一部', item:name + 'を象徴する小さな部品のミニチュア', colors:name + 'に合う色'};
+  }
+  var extra = document.getElementById('q4').value.trim();
+  return {first:k.first, base:k.base, tray:k.tray, mid:k.mid, item:k.item, colors:k.colors, extra:extra};
+}
+
+function buildSteps(){
+  var s = sides();
+  var lefty = s.right ? '' : 'キャラクターは左利き。';
+  var sub = val('sub', '');
+  var hasSub = !!sub;
+  var subImg = hasSub && document.getElementById('sub-img').checked;
+  var k = stageKit();
+  function keep(arr){ return arr.filter(function(l){ return l !== null; }).join('\n'); }
+  var who = 'キャラクター' + (hasSub ? 'と' + sub : '');
+  var tweezers = s.hand + 'に長いピンセットを持ち、';
+  var tipRule = 'ピンセットの先はボトルの口のふちのすぐ外で止まっていて、まだボトルの中には入っていない。両手ともボトルの外側にある。' + s.other + 'はボトルの底側のガラスの外側にそっと添えている';
+  var glassRule = 'ボトルのガラスは、穴・割れ目・切れ目のない、なめらかにつながった曲面';
+  var cork = 'コルク栓はボトルにつけず、机の上のボトルの口の近くに置いてある';
+  var subPose = hasSub ? sub + 'は机の' + s.dog + 'の端から身を乗り出して、ボトルをのぞき込んでいる' : null;
+  var contents = [k.mid, k.item.replace('のミニチュア',''), k.extra, 'キャラクターの小さなフィギュア'].filter(Boolean).join('、');
+
+  var step1 = keep([
+'以下に従って画像を生成',
+'',
+'【参照画像の役割】',
+'画像1＝キャラクター用。顔立ち、髪型、髪色、目、耳、メガネやアクセサリー、服装、配色をそのまま保つ。画像1の背景やポーズは持ち込まない。',
+subImg ? '画像2＝サブキャラクター（' + sub + '）用。見た目、色、顔つき、体つきをそのまま保つ。画像2の背景やポーズは持ち込まない。' : null,
+'',
+'※画像1（キャラクターの画像）が添付されていなければ、生成せずに「キャラクターの画像を添付してください」と聞き返す。',
+'',
+'① 主役：画像1のキャラクター1人' + (hasSub ? '。そばで見守るサブキャラクターとして' + sub + '1体' : '。登場するのはこのキャラクターだけ'),
+'② 主役の詳細：キャラクターは参照画像どおりの見た目。袖を少しまくり、作業用のエプロンをつけている。わくわくした表情' +
+  (hasSub ? '。' + sub + 'は' + (subImg ? '参照画像どおりの見た目で、' : '') + '目を丸くして興味しんしん' : ''),
+'③ 動き・ポーズ：作業机の上に、空っぽの透明なガラスボトルが横置きで置いてある。ボトルの口（首）は画面の' + s.mouth + '、底は画面の' + s.bottom + '。' + lefty +
+  'キャラクターは作業机に向かって座り、' + tweezers + k.first + 'をつまんで、これからボトルの口に入れようとしている。' + tipRule +
+  (subPose ? '。' + subPose : ''),
+'④ 場所：あたたかい雰囲気の小さなアトリエの作業机。机の上には、空っぽのボトル、仕切りトレイ（中身は' + k.tray + (k.extra ? '、' + k.extra : '') + '、キャラクターの小さなフィギュア）、絵の具の小瓶、筆、麻ひも、小さな木の台座。' + cork + '。背景には木の棚と窓',
+'⑤ 光・色：窓から差し込むやわらかい午後の光。卓上ライトの小さな灯り。木のアトリエのあたたかく落ち着いた色合いに、部品の' + k.colors + 'が映える',
+'⑥ カメラ：机の高さから少し見下ろす斜めのアングル。キャラクターの上半身と手元のボトルが画面の中心。ボトルの口と、その手前で止まっているピンセットの先がはっきり見える' +
+  (hasSub ? '。' + sub + 'は画面の' + s.dog + 'で、顔と表情がはっきり見える' : ''),
+'⑦ 仕上がり：やわらかい絵本風のデジタルイラスト。にじみのある水彩風の質感、丁寧な線、手元の小物まで描き込む。穏やかで集中した、ものづくりの楽しさが伝わる雰囲気',
+'⑧ 大事なルール：' + glassRule + '。ボトルの中はまだ空っぽ',
+'縦横比：横長 3:2',
+'',
+'Avoid: ピンセットがボトルの中に入っている、ピンセットや手がガラスを突き抜ける・ガラスに刺さる、ガラスの割れや穴、コルク栓がボトルについている、' + s.other + 'でピンセットを持つ、キャラクターのデザイン変更、メガネ・耳・アクセサリーなど特徴の欠落、指の本数や手の崩れ、' +
+  (hasSub ? sub + 'が机の上に乗ってボトルの前をふさぐ、' + sub + 'が2体以上になる、ほかの人物や動物' : 'キャラクター以外の人物や動物') +
+  '、写実的な写真表現、文字、ロゴ、透かし'
+  ]);
+
+  var step2 = keep([
+'以下に従って画像を生成',
+'',
+'【参照画像の役割】',
+'画像1＝前の場面。' + who + '、アトリエ、画風、光、構図の基準。',
+'',
+'CHANGE ONLY：ボトルの中身と、ピンセットでつまんでいる部品だけを変える。',
+'・ボトルの中には、すでに' + k.mid + 'ができている',
+'・キャラクターは' + s.hand + 'のピンセットで' + k.item + 'をつまみ、これからボトルの口に入れようとしている。' + tipRule + '。息を止めるような真剣な表情',
+hasSub ? '・' + sub + 'は同じ位置のまま、首をかしげるようにしてピンセットの先を見つめている' : null,
+'',
+'PRESERVE：' + who + 'の見た目、服装、' + (hasSub ? sub + 'の位置（机の' + s.dog + '）、' : '') +
+  'ボトルの向き（口が画面の' + s.mouth + '、底が' + s.bottom + '）、' + s.hand + 'でピンセットを持つこと、ピンセットの先がボトルの口の外で止まっていること、コルク栓が机の上に置いてあること、アトリエの背景、机の小物の配置、カメラアングル、光と色、水彩風の絵本タッチ、縦横比 3:2',
+'',
+'大事なルール：' + glassRule + '。',
+'',
+'DO NOT：ピンセットをボトルの中に入れない。ピンセットや手をガラスに突き刺さない。コルク栓をボトルにつけない。ピンセットを' + s.other + 'に持ち替えない。キャラクターのデザインや人数を変えない。' +
+  (hasSub ? sub + 'を机に乗せない。' : 'ほかの人物や動物を加えない。') + '文字、ロゴ、透かしを入れない'
+  ]);
+
+  var step3 = keep([
+'以下に従って画像を生成',
+'',
+'【参照画像の役割】',
+'画像1＝前の場面。' + who + '、アトリエ、画風、光、構図の基準。',
+'画像2＝完成したボトル作品。ボトルの形、中身の配置、小物の位置、コルク栓、麻ひもとタグ、木の台座をこのとおりにする。画像2の写真風の質感、背景、撮影の構図は持ち込まない。',
+'※画像2（完成品の画像）が添付されていなければ、生成せずに「完成品の画像を添付してください」と聞き返す。',
+'',
+'CHANGE ONLY：机の上のボトルと、' + who + 'の表情・しぐさだけを変える。',
+'・机の上のボトルを、画像2の完成品と同じものにする。中身の配置と色は画像2どおりにし、画像1と同じ水彩風の絵本タッチで描く',
+'・ボトルの中に、次のものがすべて見える：' + contents,
+'・トレイにあった部品は、なくなったのではなく、ボトルの中に移っている。トレイは空か、余った小さな部品が少し残っているだけ',
+'・ボトルの口にはコルク栓がはまっている',
+'・キャラクターはピンセットを机に置き、両手を胸の前で合わせて満足そうに笑っている',
+hasSub ? '・' + sub + 'は同じ位置のまま、うれしそうに喜んでいる' : null,
+'',
+'PRESERVE：' + who + 'の見た目、服装、' + (hasSub ? sub + 'の位置（机の' + s.dog + '）、' : '') +
+  'ボトルの向き（口とコルク栓が画面の' + s.mouth + '、底が' + s.bottom + '）、アトリエの背景、カメラアングル、光と色、水彩風の絵本タッチ、縦横比 3:2',
+'',
+'DO NOT：部品を消さない。ボトルの中を空っぽにしない。画像2と違う中身にしない。ボトルの左右の向きを変えない。画像2を写真のまま貼り込まない。キャラクターのデザインや人数を変えない。' +
+  (hasSub ? sub + 'を机に乗せない。' : 'ほかの人物や動物を加えない。') + '文字、ロゴ、透かしを入れない'
+  ]);
+
+  var fixGlass = keep([
+'以下に従って画像を修正',
+'',
+'画像1＝直したい画像。',
+'',
+'CHANGE ONLY：ピンセットの先だけを直す。',
+'・ピンセットの先は、ボトルの口のふちのすぐ外で止め、ボトルの中には入れない',
+'・' + glassRule + 'にする',
+'',
+'PRESERVE：それ以外すべて（' + who + '、手の位置、' + s.hand + 'でピンセットを持つこと、ボトルの向きと中身、机の小物、背景、光、画風、縦横比）'
+  ]);
+
+  var fixCork = keep([
+'以下に従って画像を修正',
+'',
+'画像1＝直したい画像。',
+'',
+'CHANGE ONLY：コルク栓だけを直す。コルク栓をボトルの口から外し、机の上のボトルの口の近くに置く。ボトルの口は開いている。',
+'',
+'PRESERVE：それ以外すべて（' + who + '、手とピンセット、ボトルの向きと中身、机の小物、背景、光、画風、縦横比）'
+  ]);
+
+  var fixParts = keep([
+'以下に従って画像を修正',
+'',
+'画像1＝直したい画像。',
+'画像2＝完成したボトル作品（もう一度添付）。',
+'',
+'CHANGE ONLY：机の上のボトルの中身だけを直す。',
+'・ボトルの中身を、画像2と同じ配置・同じ色にする',
+'・ボトルの中に、次のものがすべて見える：' + contents,
+'',
+'PRESERVE：それ以外すべて（' + who + '、表情としぐさ、ボトルの向き、コルク栓、トレイ、背景、光、水彩風の絵本タッチ、縦横比）'
+  ]);
+
+  var fixFace = keep([
+'以下に従って画像を修正',
+'',
+'画像1＝直したい挿絵。',
+'画像2＝キャラクターシート。顔立ちと表情のお手本としてだけ使う。画像2の服装、ポーズ、背景、画風は持ち込まない。',
+'',
+'CHANGE ONLY：キャラクターの顔だけを直す。目、まゆ、鼻、口、輪郭を画像2に寄せる。表情は画像1のまま。',
+'',
+'PRESERVE：顔以外すべて（服装、作業用のエプロン、まくった袖、髪の長さと色、ポーズ、手とその位置、' + (hasSub ? sub + '、' : '') + 'ボトルと中身、机の小物、背景、光、水彩風の絵本タッチ、縦横比）',
+'',
+'DO NOT：服装を画像2のものに着替えさせない。画像2のポーズや背景を持ち込まない。'
+  ]);
+
+  return [step1, step2, step3, fixGlass, fixCork, fixParts, fixFace];
+}
+
+function show(sectionId){
+  var out = document.getElementById(sectionId);
+  out.style.display = 'block';
+  out.querySelectorAll('.toast').forEach(function(t){ t.textContent = ''; });
+  out.scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('make').addEventListener('click', function(){
+  document.getElementById('prompt').textContent = build();
+  show('out');
+});
+
+function vcheck(){
+  var v = document.querySelector('input[name="q7"]:checked').value.indexOf('縦長') >= 0;
+  document.getElementById('vwarn').style.display = v ? 'block' : 'none';
+}
+document.querySelectorAll('input[name="q7"]').forEach(function(r){ r.addEventListener('change', vcheck); });
+
+document.getElementById('make-steps').addEventListener('click', function(){
+  vcheck();
+  var steps = buildSteps();
+  document.getElementById('step1').textContent = steps[0];
+  document.getElementById('step2').textContent = steps[1];
+  document.getElementById('step3').textContent = steps[2];
+  document.getElementById('fix1').textContent = steps[3];
+  document.getElementById('fix2').textContent = steps[4];
+  document.getElementById('fix3').textContent = steps[5];
+  document.getElementById('fix4').textContent = steps[6];
+  show('out-steps');
+});
+
+// 利き手を変えたら、表示中のプロンプトも作り直す
+document.querySelectorAll('input[name="q8"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    if (document.getElementById('out').style.display === 'block'){
+      document.getElementById('prompt').textContent = build();
+    }
+    if (document.getElementById('out-steps').style.display === 'block'){
+      var steps = buildSteps();
+      document.getElementById('step1').textContent = steps[0];
+      document.getElementById('step2').textContent = steps[1];
+      document.getElementById('step3').textContent = steps[2];
+  document.getElementById('fix1').textContent = steps[3];
+  document.getElementById('fix2').textContent = steps[4];
+  document.getElementById('fix3').textContent = steps[5];
+  document.getElementById('fix4').textContent = steps[6];
+    }
+  });
+});
+
+document.querySelectorAll('.copy').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var id = btn.dataset.target;
+    var text = document.getElementById(id).textContent;
+    var toast = document.getElementById('toast-' + id);
+    function done(){ toast.textContent = 'コピーしました。ChatGPTに貼ってください'; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){ toast.textContent = '長押しで選んでコピーしてください'; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+});
+
+document.getElementById('reset').addEventListener('click', function(){
+  document.querySelectorAll('input[type=text],textarea').forEach(function(el){el.value='';});
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+  document.getElementById('sub-img').checked = false;
+  ['q5','q7','q8','q9p'].forEach(function(n){ document.querySelector('input[name="'+n+'"]').checked = true; });
+  document.getElementById('out').style.display = 'none';
+  document.getElementById('out-steps').style.display = 'none';
+  window.scrollTo({top:0,behavior:'smooth'});
+  barStep = 0;
+  setTimeout(updateBar, 0);
+});
+
+// ===== 画面の下の帯 =====
+var barMode = 'main';   // main＝完成品のプロンプト、steps＝挿絵のプロンプト
+var barStep = 0;
+var barTimer = null;
+var flashTimer = null;
+
+function fillSteps(){
+  var steps = buildSteps();
+  ['step1','step2','step3','fix1','fix2','fix3','fix4'].forEach(function(id, i){
+    document.getElementById(id).textContent = steps[i];
+  });
+}
+
+function jumpTo(id){
+  var card = document.getElementById(id);
+  card.scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelectorAll('.q.flash').forEach(function(c){ c.classList.remove('flash'); });
+  card.classList.add('flash');
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(function(){ card.classList.remove('flash'); }, 1800);
+}
+
+function jumpButton(text, to, main){
+  var a = document.createElement('button');
+  a.type = 'button';
+  a.className = 'jump' + (main ? ' main' : '');
+  a.textContent = text;
+  a.addEventListener('click', function(){ jumpTo(to); });
+  return a;
+}
+
+function updateBar(){
+  var sum = document.getElementById('bar-sum');
+  var btn = document.getElementById('bar-copy');
+  sum.textContent = '';
+  if (barMode === 'steps'){
+    var vertical = radio('q7').indexOf('縦長') >= 0;
+    sum.classList.add('stepmode');
+    sum.appendChild(jumpButton('挿絵：' + radio('q8') + '利き' + (vertical ? '・縦長は使えません' : '・横置きのボトル'), 'card-sub', true));
+    var row = document.createElement('div');
+    row.className = 'steprow';
+    [0,1,2].forEach(function(n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'stepno' + (n === barStep ? ' on' : '');
+      b.textContent = (n + 1) + '枚目';
+      b.addEventListener('click', function(){ barStep = n; updateBar(); });
+      row.appendChild(b);
+    });
+    sum.appendChild(row);
+    btn.textContent = (barStep + 1) + '枚目をコピー';
+    return;
+  }
+  sum.classList.remove('stepmode');
+  btn.textContent = 'プロンプトをコピー';
+  var outfitNames = {auto:'服装おまかせ', change:'舞台に合わせて着替え', keep:'添付の服のまま', custom:'服装は自分で'};
+  var stage = document.getElementById('q2').value.trim() || '舞台おまかせ';
+  sum.appendChild(jumpButton(stage, 'card-stage', true));
+  sum.appendChild(document.createTextNode('／'));
+  sum.appendChild(jumpButton(outfitNames[radio('outfit')], 'card-outfit'));
+  sum.appendChild(document.createTextNode('／'));
+  sum.appendChild(jumpButton(radio('q7').replace(/（.*）/, ''), 'card-aspect'));
+}
+
+// 挿絵の欄まで来たら、挿絵用の帯にする
+function checkBarMode(){
+  var h = document.getElementById('steps-head');
+  var m = h.getBoundingClientRect().top < window.innerHeight * 0.6 ? 'steps' : 'main';
+  if (m !== barMode){ barMode = m; clearTimeout(barTimer); updateBar(); }
+}
+window.addEventListener('scroll', checkBarMode, {passive:true});
+window.addEventListener('resize', checkBarMode);
+
+// 選び直したら帯も新しくする（チップを押したときも）
+['input','change'].forEach(function(ev){ document.addEventListener(ev, function(){ updateBar(); }); });
+document.querySelectorAll('.chip').forEach(function(c){ c.addEventListener('click', function(){ setTimeout(updateBar, 0); }); });
+
+function copyText(text, onDone, onFail){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); onDone(); } catch(e){ onFail(); }
+    document.body.removeChild(ta);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(onDone, fallback);
+  } else { fallback(); }
+}
+
+document.getElementById('bar-copy').addEventListener('click', function(){
+  var btn = this;
+  function say(msg){
+    btn.textContent = msg;
+    clearTimeout(barTimer);
+    barTimer = setTimeout(updateBar, 2200);
+  }
+  if (barMode === 'steps'){
+    vcheck();
+    fillSteps();
+    document.getElementById('out-steps').style.display = 'block';
+    var n = barStep;
+    var pre = document.getElementById('step' + (n + 1));
+    copyText(pre.textContent, function(){
+      barStep = (n + 1) % 3;   // 次の絵に進める
+      updateBar();
+      say((n + 1) + '枚目をコピーしました');
+    }, function(){
+      pre.scrollIntoView({behavior:'smooth', block:'center'});
+      say('長押しでコピー');
+    });
+    return;
+  }
+  var text = build();
+  if (document.getElementById('out').style.display === 'block'){
+    document.getElementById('prompt').textContent = text;
+  }
+  copyText(text, function(){ say('コピーしました'); }, function(){
+    document.getElementById('prompt').textContent = text;
+    show('out');
+    say('下の文を長押しでコピー');
+  });
+});
+
+updateBar();
+
+// スマホのアプリとして使うための準備（ネットに置いたときだけ動く）
+if ('serviceWorker' in navigator && location.protocol === 'https:'){
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+</body>
+</html>
