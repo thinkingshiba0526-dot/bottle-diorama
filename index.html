@@ -132,12 +132,20 @@ h1 .ver{color:var(--head-ink);border-color:var(--head-ink)}
 .bar{background:var(--blue-bg);border-top-color:var(--blue-line)}
 .bar-sum{color:var(--blue-ink)}
 .q .hint{background:var(--blue-bg);color:var(--blue-ink);border-radius:8px;padding:5px 10px}
+/* 2026-11-28 作った人のリンク */
+.byline{margin:-6px 0 16px;font-size:.94rem;color:var(--sub)}
+.byline a,.credit a{color:var(--brand);text-underline-offset:3px}
+.credit{margin:40px 0 0;background:var(--card);border:1px solid var(--line);border-radius:12px;
+  padding:14px 18px;font-size:.94rem;color:var(--sub);text-align:center;line-height:1.8}
+.credit p{margin:0}
+.credit .who{color:var(--ink);font-weight:500}
 </style>
 </head>
 <body>
 <main>
   <h1>🫙 ボトルジオラマ プロンプトメーカー</h1>
   <p class="lead">質問に答えるだけで、ガラスボトルの中のミニチュア作品のプロンプトができます。</p>
+  <p class="byline">作った人：<a href="https://note.com/eager_thyme9842" target="_blank" rel="noopener">考える赤柴（note）</a></p>
 
   <ol class="steps">
     <li>質問に答える（空欄はAIにおまかせ）</li>
@@ -355,6 +363,12 @@ PRESERVE：それ以外すべて（キャラクター、ボトル、中のジオ
     <button class="btn copy" data-target="fix4">この直し方をコピー</button>
     <div class="toast" id="toast-fix4"></div>
   </section>
+  <footer class="credit">
+    <p class="who">作った人：考える赤柴</p>
+    <p>note：<a href="https://note.com/eager_thyme9842" target="_blank" rel="noopener">note.com/eager_thyme9842</a></p>
+    <p><a href="https://note.com/eager_thyme9842/n/n1ac154c5c9f5" target="_blank" rel="noopener">使い方の記事はこちら</a></p>
+    <p>感想は、記事のコメントで教えてくださいね🐾</p>
+  </footer>
 </main>
 
 <div class="bar" id="bar">
