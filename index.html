@@ -139,6 +139,10 @@ h1 .ver{color:var(--head-ink);border-color:var(--head-ink)}
   padding:14px 18px;font-size:.94rem;color:var(--sub);text-align:center;line-height:1.8}
 .credit p{margin:0}
 .credit .who{color:var(--ink);font-weight:500}
+.credit .thanks{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+/* 2026-11-28 記事からおまかせ */
+.inlink{color:var(--brand);text-underline-offset:3px}
+#article-head{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -152,7 +156,7 @@ h1 .ver{color:var(--head-ink);border-color:var(--head-ink)}
     <li>「プロンプトを作る」でコピー</li>
     <li>ChatGPTに画像と一緒に貼って送る</li>
   </ol>
-  <p class="steps-after">組み立て場面の挿絵は、ページの下で作れます。</p>
+  <p class="steps-after">組み立て場面の挿絵は、ページの下で作れます。<br>noteの記事からおまかせで作ることもできます → <a href="#article-head" class="inlink">記事からおまかせ</a></p>
 
   <div class="q" id="card-outfit">
     <span class="t">Q1. キャラクターの画像</span>
@@ -301,6 +305,32 @@ PRESERVE：それ以外すべて（キャラクター、ボトル、中のジオ
     <button class="btn sub" id="reset" style="margin-top:24px">最初からやり直す</button>
   </section>
 
+  <h2 id="article-head">📝 noteの記事からおまかせで作る</h2>
+  <p class="note">記事を読んだAIが、まず案を3つ出します。選んでから1枚だけ作るので、むだな生成がありません。</p>
+  <ol class="steps">
+    <li>「記事用のプロンプトを作る」でコピー</li>
+    <li>ChatGPTに貼り、すぐ下に記事の本文も貼って送る（キャラクターの画像も一緒に）</li>
+    <li>出てきた3つの案から選ぶと、画像ができます</li>
+  </ol>
+  <p class="lead-hint"><b>おねがい：</b>使えるのは、自分の記事か、書いた人がOKしている記事だけです。</p>
+  <p class="note">キャラクターの画像は、背景のないキャラクターシートがおすすめです。サムネイルのような場面の入った絵だと、構図ごとまねされやすくなります。うまくいかないときは、新しいチャットでやり直してください。</p>
+
+  <div class="q" id="card-article">
+    <label class="t" for="art-url">記事のURL（なくてもOK）</label>
+    <p class="hint">本文を貼るのがいちばん確実です。URLだけだと読めないことがあります。</p>
+    <input type="text" id="art-url" placeholder="例：https://note.com/…" inputmode="url">
+    <details class="more"><summary>くわしく</summary><p>キャラクター（Q1）、頭身（Q5）、縦横比（Q7）、文字（Q9）は、上の答えを使います。舞台・行動・小物・光（Q2〜Q4・Q6）は記事から選ぶので、空欄のままでOKです。</p></details>
+  </div>
+
+  <button class="btn" id="make-article">記事用のプロンプトを作る</button>
+
+  <section class="out" id="out-article">
+    <pre id="aprompt"></pre>
+    <button class="btn copy" data-target="aprompt">コピーする</button>
+    <div class="toast" id="toast-aprompt"></div>
+    <p class="note" style="margin-top:8px">画像ができたあと直したいところは、同じチャットで1か所ずつ伝えてください。</p>
+  </section>
+
   <h2 id="steps-head">🔧 組み立て挿絵の3段階プロンプト</h2>
   <p class="lead-hint"><b>ヒント：</b>横長か正方形で作った、横置きのボトル専用です。</p>
   <p class="lead-hint" id="vwarn" style="display:none;background:var(--chip-on);color:var(--ink)"><b>ちゅうい：</b>いまQ7で縦長 2:3 が選ばれています。挿絵の3枚目で完成品を添付すると、ボトルの向きが合いません。</p>
@@ -368,6 +398,7 @@ PRESERVE：それ以外すべて（キャラクター、ボトル、中のジオ
     <p>note：<a href="https://note.com/eager_thyme9842" target="_blank" rel="noopener">note.com/eager_thyme9842</a></p>
     <p><a href="https://note.com/eager_thyme9842/n/n1ac154c5c9f5" target="_blank" rel="noopener">使い方の記事はこちら</a></p>
     <p>感想は、記事のコメントで教えてくださいね🐾</p>
+    <p class="thanks">感謝をこめて：<a href="https://note.com/ktcrs1107" target="_blank" rel="noopener">KITAcoreさん</a>・<a href="https://note.com/hasyamo" target="_blank" rel="noopener">はしゃもさん</a></p>
   </footer>
 </main>
 
@@ -464,20 +495,64 @@ document.getElementById('q1petimg').addEventListener('change', showOrder);
 document.querySelectorAll('input[name="q1img"]').forEach(function(r){ r.addEventListener('change', showOrder); });
 showOrder();
 
-function build(){
+// noteの記事からおまかせ：先に案を3つ出して、選んでから1枚だけ作る
+function articleHead(){
+  var url = document.getElementById('art-url').value.trim();
+  return [
+'これから貼るnoteの記事をもとに、ボトルジオラマの作品を作ります。',
+'まだ画像は生成しないでください。先に案を出して、わたしが選んでから1枚だけ生成します。',
+'',
+'# 手順',
+'1. 記事を読む。' + (url
+    ? '記事のURL：' + url + '。このプロンプトの下に本文が貼ってあれば、本文を優先する。'
+    : 'このプロンプトの下に、記事の本文を貼ります。'),
+'　記事を読めなかったとき、本文が貼られていないときは、内容を想像で補わず「記事の本文を貼ってください」と聞いて待つ。',
+'2. 記事の内容・雰囲気・季節感から、ボトルジオラマの案を3つ考え、画像は作らずに文字だけで出す。' + (url ? '記事のURLを開く以外に' : '') + 'ウェブ検索は使わず、記事の本文だけで考える（参考画像やリンクも出さない）。案ごとに次を短く書く：',
+'　・案の名前',
+'　・舞台',
+'　・キャラクターの行動',
+'　・入れる小物（3〜5個）',
+'　・時間帯と光',
+'　・記事のどこから選んだか（ひとこと）',
+'3. 「どの案で作りますか？番号か、変えたいところを教えてください」と聞いて、返事を待つ。',
+'4. 選ばれたら、その案で、下の「# 作品の仕様」に従って画像を1枚だけ生成する。',
+'　その案の舞台・行動・小物・光を省かずに、画像の指示にそのまま入れて生成する。特に、キャラクターの行動と動物の位置は案のとおりにする。',
+'',
+'# 案を考えるときの決まり',
+'・案は記事の本文から考える。添付画像に描かれている場面、構図、ポーズ、小物はなぞらない',
+'・記事のタイトル、見出し、文章を、そのまま文字として作品に入れない',
+'・記事に出てくる実在の人物、お店の看板、商品のロゴは作品に入れない。雰囲気は景色や小物で表す',
+'・登場するのは、添付画像に描かれている人物と動物（と「参照画像と役割」に書いた動物）だけ。人数は添付画像のとおりにし、記事に人や動物が出てきても増やさない',
+'・小物は詰め込みすぎず、ボトルの中に収まる量にする',
+'',
+'# 作品の仕様',
+'選ばれた案で、以下の仕様の画像を1枚生成する。',
+''
+  ];
+}
+function articleOutfit(){
+  var mode = radio('outfit');
+  var custom = document.getElementById('outfit-text').value.trim();
+  if (mode === 'keep') return {type:'keep'};
+  if (mode === 'custom' && custom) return {type:'change', wear:custom};
+  if (mode === 'change') return {type:'fit', stage:'選ばれた案の舞台'};
+  return {type:'auto', stage:'選ばれた案の舞台'};
+}
+
+function build(art){
   var q1 = imagePlan().text;
-  var q2 = val('q2', 'おまかせ（キャラクターに似合う舞台を選ぶ）');
-  var q3 = val('q3', 'おまかせ（舞台に合う自然な行動にする）');
-  var q4 = val('q4', 'おまかせ（舞台になじむものを少しだけ加える）');
+  var q2 = art ? '選ばれた案の舞台' : val('q2', 'おまかせ（キャラクターに似合う舞台を選ぶ）');
+  var q3 = art ? '選ばれた案の行動' : val('q3', 'おまかせ（舞台に合う自然な行動にする）');
+  var q4 = art ? '選ばれた案の小物' : val('q4', 'おまかせ（舞台になじむものを少しだけ加える）');
   var q5 = radio('q5');
-  var q6 = val('q6', 'おまかせ（舞台に合う光にする）');
+  var q6 = art ? '選ばれた案の時間帯と光' : val('q6', 'おまかせ（舞台に合う光にする）');
   var q7 = radio('q7');
   var s = sides();
   var vertical = q7.indexOf('縦長') >= 0;
   var q9 = document.getElementById('q9').value.trim();
   var onTag = radio('q9p') === 'tag';
   var place = onTag ? 'コルクに結んだ小さなタグ' : '木製台座の正面の小さな真鍮プレート';
-  var op = outfitPlan();
+  var op = art ? articleOutfit() : outfitPlan();
   var keepClothes = op.type === 'keep';
   var keepSame = '着替えても、元の服の色や特徴的な小物（マフラー、リボン、アクセサリーなど）を少し残し、ひと目で同じキャラクターだとわかるようにする。動物・相棒の見た目は変えない（季節の小物を1つ身につける程度はよい）。';
   var outfitLines = keepClothes ? [] :
@@ -487,9 +562,8 @@ function build(){
 
   return [
 '# Prompt by 考える赤柴（note）※この行は画像に描かない',
-'',
-'以下の仕様で画像を1枚生成してください。',
-'',
+''
+  ].concat(art ? articleHead() : ['以下の仕様で画像を1枚生成してください。', '']).concat([
 'あなたは、ミニチュア造形作家・フィギュア原型師・プロダクトフォトグラファーです。',
 '透明なガラスボトルの中に精巧なミニチュアジオラマを封じ込めた作品写真を作ります。',
 '',
@@ -508,6 +582,7 @@ keepClothes ? '・キャラクター画像：顔立ち、髪型、髪色、目�
 '・動物・相棒の画像：外見と特徴を忠実に再現する',
 '・背景の参考画像：世界観やモチーフだけを参考にし、構図はボトル内に収まる立体空間として組み直す',
 '・キャラクター画像に写っている背景を勝手に持ち込まない',
+art ? '・添付画像からは、人物と動物の見た目（顔、髪、目、メガネやアクセサリー、配色）だけを使う。構図、並び方、ポーズ、表情、窓や枠、背景、小物、色合いはまねしない。ジオラマは、選ばれた案から新しく組み立てる' : null,
 '',
 ].concat(outfitLines).concat([
 '# フィギュアの質感',
@@ -550,7 +625,7 @@ vertical ? null : '・ボトルの左右の向きを変えない',
 '# 生成したあと',
 '「直したいところがあれば、1か所ずつ教えてください」と聞く。',
 '直すときは、指定された1か所だけを変え、それ以外（キャラクター、構図、ボトル、光）はそのまま保つ。'
-  ]).filter(function(line){ return line !== null; }).join('\n');
+  ])).filter(function(line){ return line !== null; }).join('\n');
 }
 
 // 舞台ごとの服装（season:true は季節感のある舞台）
@@ -756,6 +831,11 @@ document.getElementById('make').addEventListener('click', function(){
   show('out');
 });
 
+document.getElementById('make-article').addEventListener('click', function(){
+  document.getElementById('aprompt').textContent = build(true);
+  show('out-article');
+});
+
 function vcheck(){
   var v = document.querySelector('input[name="q7"]:checked').value.indexOf('縦長') >= 0;
   document.getElementById('vwarn').style.display = v ? 'block' : 'none';
@@ -780,6 +860,9 @@ document.querySelectorAll('input[name="q8"]').forEach(function(r){
   r.addEventListener('change', function(){
     if (document.getElementById('out').style.display === 'block'){
       document.getElementById('prompt').textContent = build();
+    }
+    if (document.getElementById('out-article').style.display === 'block'){
+      document.getElementById('aprompt').textContent = build(true);
     }
     if (document.getElementById('out-steps').style.display === 'block'){
       var steps = buildSteps();
@@ -821,13 +904,14 @@ document.getElementById('reset').addEventListener('click', function(){
   showOrder();
   document.getElementById('out').style.display = 'none';
   document.getElementById('out-steps').style.display = 'none';
+  document.getElementById('out-article').style.display = 'none';
   window.scrollTo({top:0,behavior:'smooth'});
   barStep = 0;
   setTimeout(updateBar, 0);
 });
 
 // ===== 画面の下の帯 =====
-var barMode = 'main';   // main＝完成品のプロンプト、steps＝挿絵のプロンプト
+var barMode = 'main';   // main＝完成品のプロンプト、article＝記事からおまかせ、steps＝挿絵のプロンプト
 var barStep = 0;
 var barTimer = null;
 var flashTimer = null;
@@ -880,6 +964,12 @@ function updateBar(){
     return;
   }
   sum.classList.remove('stepmode');
+  if (barMode === 'article'){
+    btn.textContent = '記事用をコピー';
+    sum.appendChild(jumpButton('記事からおまかせ', 'card-article', true));
+    sum.appendChild(document.createTextNode('／先に案を3つ出します'));
+    return;
+  }
   btn.textContent = 'プロンプトをコピー';
   var outfitNames = {auto:'服装おまかせ', change:'舞台に合わせて着替え', keep:'添付の服のまま', custom:'服装は自分で'};
   var stage = document.getElementById('q2').value.trim() || '舞台おまかせ';
@@ -892,8 +982,9 @@ function updateBar(){
 
 // 挿絵の欄まで来たら、挿絵用の帯にする
 function checkBarMode(){
-  var h = document.getElementById('steps-head');
-  var m = h.getBoundingClientRect().top < window.innerHeight * 0.6 ? 'steps' : 'main';
+  var line = window.innerHeight * 0.6;
+  var m = document.getElementById('steps-head').getBoundingClientRect().top < line ? 'steps'
+        : document.getElementById('article-head').getBoundingClientRect().top < line ? 'article' : 'main';
   if (m !== barMode){ barMode = m; clearTimeout(barTimer); updateBar(); }
 }
 window.addEventListener('scroll', checkBarMode, {passive:true});
@@ -935,6 +1026,15 @@ document.getElementById('bar-copy').addEventListener('click', function(){
     }, function(){
       pre.scrollIntoView({behavior:'smooth', block:'center'});
       say('長押しでコピー');
+    });
+    return;
+  }
+  if (barMode === 'article'){
+    var atext = build(true);
+    document.getElementById('aprompt').textContent = atext;
+    copyText(atext, function(){ say('コピーしました'); }, function(){
+      show('out-article');
+      say('下の文を長押しでコピー');
     });
     return;
   }
