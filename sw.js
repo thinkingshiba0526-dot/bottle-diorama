@@ -1,7 +1,7 @@
 // ボトルジオラマ プロンプトメーカー（スマホのアプリ用）
 // 一度開いたら、電波が弱いところでも開けるように、ページを保存しておく。
 // ページを新しくしたときは、下の名前の数字を1つ増やす（v8-1 → v8-2）。
-var CACHE = 'bottle-diorama-v8-10';
+var CACHE = 'bottle-diorama-v8-11';
 var FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', function(e){
@@ -11,7 +11,8 @@ self.addEventListener('install', function(e){
 
 self.addEventListener('activate', function(e){
   e.waitUntil(caches.keys().then(function(keys){
-    return Promise.all(keys.filter(function(k){ return k !== CACHE; }).map(function(k){ return caches.delete(k); }));
+    // 消すのは、この無料版の古い保存だけ（同じアドレスの有料版 v9 の保存は残す）
+    return Promise.all(keys.filter(function(k){ return k !== CACHE && k.indexOf('bottle-diorama-v8-') === 0; }).map(function(k){ return caches.delete(k); }));
   }));
   self.clients.claim();
 });
